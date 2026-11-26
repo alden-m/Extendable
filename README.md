@@ -1,47 +1,45 @@
 # Extendable
 
-"Extendable" is an open source project under .net core framework, with "Extendable" you can add dynamic fields to your objects with literally no effort.
+"Extendable" is an open source .NET Core library that lets you add dynamic fields to your objects with almost no effort.
 
 
 ## Features
 
-* Introduce new fields to your types without changing underlying table in database.
+* Add new fields to your types without changing the underlying database table.
 
 
-* You can use it as simple as  
+* Simple to use:
 
   ```
   obj.SetAttribute("LastName", "Menz");
   string lastName = obj.GetAttribute<string>("LastName")
   ```
 
-* Multi-Languages support for your fields.
+* Multi-language support for your fields.
 
   ```
   obj.SetAttribute("LastName", "Menz", "ar");
   string arLastName = obj.GetAttribute<string>("LastName", "ar")
   ```
 
-* Work with any data provider (SQL Server, Oracle ..etc) as you are the one who implements the field provider.
+* Works with any data store (SQL Server, Oracle, etc.), since you implement the field provider.
 
 
-* Caching layer for your fields to enhance the performance of your application.
+* Built-in caching layer for better performance.
 
 ## Getting Started
 
-I'll walk you through this library and how to install and integrate to your exising project step by step.
+This section walks you through installing the library and integrating it into an existing project, step by step.
 
 ### Prerequisites
 
-This library is targeting .net core 2.0 application, feel free to contribute to this repository to target more frameworks.
+This library targets .NET Core 2.0. Contributions to support more frameworks are welcome.
 
 ### Installing
 
-This projects is available as NuGet package being updated whenever ther's a successful build (continuous integration).
+Available as a NuGet package, updated after each successful build (continuous integration).
 
-You need to get this package installed in your project.
-
-Package Link : [https://www.nuget.org/packages/Extendable](https://www.nuget.org/packages/Extendable)
+Package: [https://www.nuget.org/packages/Extendable](https://www.nuget.org/packages/Extendable)
 
 ```
 PM> Install-Package Extendable
@@ -49,7 +47,7 @@ PM> Install-Package Extendable
 
 ### Integrate with your project
 
-* Firstly, Implement IExtendable interface in the types that you want to extend with dynamic fields
+* First, implement the `IExtendable` interface in the types you want to extend with dynamic fields.
 
 <pre>
 public class User : <b>IExtendable</b>
@@ -60,10 +58,10 @@ public class User : <b>IExtendable</b>
 }
 </pre>
 
-* Then, create your own field provider to store field values to your permanent store (SQL Server, Oracle, Files, Xml ..etc)
-All what you need is to override these 3 methods. All other methods will work fine after your changes.
- 
- Here you can find example of Implementing such provider with EntityFramework for instance.
+* Then, create your own field provider to store field values in your permanent store (SQL Server, Oracle, files, XML, etc.).
+You only need to override these 3 methods; everything else works as is.
+
+Example provider using Entity Framework:
  
 <pre>
 public class ApplicationDbContext : DbContext
@@ -113,11 +111,11 @@ public class EntityFrameworkFieldProvider : <b>BaseFieldProvider</b>
 }
 </pre>
 
-You can find another example here [InMemoryFieldProvider](https://github.com/almez/Extendable/blob/master/src/Extendable.Tests/Providers/InMemoryFieldProvider.cs) for testing purposes.
+Another example, used for testing: [InMemoryFieldProvider](src/Extendable.Tests/Providers/InMemoryFieldProvider.cs).
 
 ### Configuration
 
-At the application startup you need to configure this library properly, as following :
+Configure the library at application startup:
 
 <pre>
 Extendable.Configuration.<b>FieldProvider</b> = new EntityFrameworkFieldProvider(); // your field provider, mandatory.
@@ -127,7 +125,7 @@ Extendable.Configuration.<b>CacheSizeLimit</b> = 1 * 1024 * 1024; // 1 MB by def
 
 ### Library API and how to use it
 
-* Now you can set new dynamic fields to your object as simple as 
+* Set and read dynamic fields on your objects:
 
 <pre>
 <b>//Set Attributes</b>
@@ -151,23 +149,22 @@ int age = user.GetAttribute<<b>int</b>>("Age");
 
 ## Dependencies
 
-* [CachingManager](https://github.com/almez/CachingManager) - The caching library
 * [xUnit](https://xunit.github.io) - Unit Testing Framework
 
 ## Contributing
 
-Feel free to contribute to this repository, you can reach me out by the email [eng.ngmalden@gmail.com](mailto://eng.ngmalden@gmail.com)
+Contributions are welcome. You can reach me at [me@aldenmenzalji.com](mailto:me@aldenmenzalji.com).
 
 ## Versioning
 
 We use [SemVer](http://semver.org/) for versioning.
 
-## Authors
+## Author
 
-* **Alden Menzalgy** - *Software Engineer* - [https://github.com/almez](https://github.com/almez)
+* **Alden** - [https://github.com/alden-m](https://github.com/alden-m)
 
-See also the list of [contributors](https://github.com/almez/CachingManager/graphs/contributors) who participated in this project.
+See also the list of [contributors](https://github.com/alden-m/Extendable/graphs/contributors) who participated in this project.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](https://github.com/almez/Extendable/blob/master/LICENSE) file for details
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
